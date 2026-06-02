@@ -1,0 +1,28 @@
+name: SpendSense CI Pipeline Prototype
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  tahap-pengujian:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil Kode dari Repo
+        uses: actions/checkout@v3
+
+      - name: Install SDK Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+
+      - name: Ambil Package Dependencies
+        run: flutter pub get
+
+      - name: Cek Kerapian Kode (Static Analysis)
+        run: flutter analyze
+
+      - name: Jalankan Pengujian Otomatis
+        run: flutter test
